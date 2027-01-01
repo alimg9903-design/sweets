@@ -71,7 +71,14 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
 <script>
 const firebaseConfig={apiKey:"AIzaSyB9VI8TCMV_lpccF6ZcpmdCUmSEa5QbS3E",authDomain:"jood-30120.firebaseapp.com",databaseURL:"https://jood-30120-default-rtdb.europe-west1.firebasedatabase.app",projectId:"jood-30120",storageBucket:"jood-30120.firebasestorage.app",messagingSenderId:"260778218761",appId:"1:260778218761:web:acc12567fe9385195bafd8",measurementId:"G-LPQ4KGX1BS"};
 const WHATSAPP_NUMBER="218917216383";
-const DEFAULT_CATEGORIES=["الحلويات الشرقية","الحلويات الغربية","الإفطار الصباحي","البوكسات والهدايا"];
+const DEFAULT_CATEGORIES=[
+"الحلويات الشرقية",
+"الحلويات الغربية",
+"الإفطار الصباحي",
+"البوكسات والهدايا",
+"النواشف",
+"اللوزيات"
+];
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();let products={},cart={},activeCategory="الكل";
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 db.ref("products").on("value",s=>{products=s.val()||{};renderCategoryOptions();renderCategoryBar();renderProducts();renderAdminProducts()},e=>document.getElementById("productGrid").innerHTML='<div class="empty">تعذر تحميل الأصناف. راجع قواعد قاعدة البيانات في Firebase.</div>');
