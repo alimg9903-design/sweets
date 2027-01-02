@@ -34,7 +34,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}.mo
 <main>
 <section class="intro"><h1>أهلاً بكم في جود للحلويات</h1><p>اختاروا حلوياتكم المفضلة، وحددوا الكمية، واجمعوا طلبكم في سلة واحدة ثم أرسلوه عبر واتساب.</p></section>
 <section id="products"><div class="tools"><input id="search" placeholder="ابحث عن صنف..." oninput="renderProducts()"></div><div id="categoryTabs" class="category-tabs"></div><div id="productGrid" class="grid"><div class="empty">جاري تحميل الأصناف...</div></div></section>
-<section class="cake-section" id="cakeOptions"><h2>أحجام الكيك المتوفرة</h2><p class="small" style="text-align:center">اختار الحجم المناسب، وبعدها حدد تفاصيل التصميم واللون.</p><div id="cakeSizeGrid" class="grid"><div class="empty">جاري تحميل الأحجام...</div></div></section>
+<section class="cake-section" id="cakeOptions"><h2>أحجام الكيك المتوفرة</h2><p class="small" style="text-align:center">اختار الحجم المناسب، وبعدها حدد تفاصيل الحجز.</p><div id="cakeSizeGrid" class="grid"><div class="empty">جاري تحميل الأحجام...</div></div></section>
 <div class="cartbar"><span id="cartSummary">السلة: 0 قطعة | الإجمالي: 0 د.ل</span><button onclick="openCart()">إتمام الطلب</button></div></main>
 <footer>جود للحلويات – نالوت<br>للطلب والاستفسار عبر واتساب</footer>
 
@@ -46,11 +46,10 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}.mo
 <div class="actions"><button class="primary" onclick="sendOrder()">إرسال الطلب عبر واتساب</button><button class="secondary" onclick="closeModal('cartModal')">رجوع</button></div><p id="cartMsg" class="small"></p></div></div>
 
 <div class="modal" id="cakeModal"><div class="panel"><h2>حجز كيك من جود</h2><p class="small" id="chosenCakeSize"></p>
-<div class="field"><label>نوع الكيك</label><input id="cakeType" placeholder="مثلاً: ريد فيلفت"></div><div class="field"><label>اللون المطلوب</label><input id="cakeColor" placeholder="مثلاً: أبيض وذهبي"></div>
-<div class="field"><label>التصميم والديكور</label><textarea id="cakeDesign" rows="2" placeholder="اشرح شكل الكيك والديكور المطلوب"></textarea></div>
+<div class="field"><label>اللون المطلوب</label><input id="cakeColor" placeholder="مثلاً: أبيض وذهبي"></div>
 <div class="field"><label>الكتابة على الكيك</label><input id="cakeWriting" placeholder="اكتب العبارة المطلوبة إن وجدت"></div>
-<div class="field"><label>صورة للتصميم (اختياري)</label><input id="cakeReference" type="url" placeholder="رابط صورة التصميم (اختياري)"></div>
-<div class="field"><label>ملاحظات إضافية</label><textarea id="cakeNotes" rows="2"></textarea></div><div class="field"><label>تاريخ ووقت الحجز</label><input id="cakeDate" type="datetime-local"></div>
+<div class="field"><label>ملاحظات إضافية</label><textarea id="cakeNotes" rows="2"></textarea></div>
+<div class="field"><label>تاريخ ووقت الحجز</label><input id="cakeDate" type="datetime-local"></div>
 <div class="field"><label>طريقة الاستلام</label><select id="cakeDelivery" onchange="toggleCakeAddress()"><option value="استلام شخصي من المحل">استلام شخصي من المحل</option><option value="توصيل">توصيل</option></select></div>
 <div class="field" id="cakeAddressField" style="display:none"><label>عنوان التوصيل</label><input id="cakeAddress" placeholder="المنطقة والعنوان"></div>
 <div class="field"><label>اسم الزبون</label><input id="cakeCustomerName" placeholder="الاسم"></div><div class="field"><label>رقم الهاتف</label><input id="cakeCustomerPhone" type="tel" placeholder="رقم الهاتف"></div>
@@ -62,7 +61,7 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}.mo
 
 <div class="modal" id="adminModal"><div class="panel"><h2>إدارة أصناف جود</h2><p class="small">تقدر تضيف صورة من معرض الهاتف مباشرة. يتم تصغير الصورة قبل حفظها في قاعدة البيانات، ولا يحتاج ذلك إلى Firebase Storage.</p>
 <h3 id="productFormTitle">إضافة صنف جديد</h3><input type="hidden" id="editProductId">
-<div class="field"><label>القسم</label><select id="pcategory"><option value="شرقي">شرقي</option><option value="غربي">غربي</option><option value="نواشف">نواشف</option></select></div>
+<div class="field"><label>القسم</label><select id="pcategory"><option value="شرقي">شرقي</option><option value="غربي">غربي</option><option value="نواشف">نواشف</option><option value="العصائر والإفطار الصباحي">العصائر والإفطار الصباحي</option></select></div>
 <div class="field"><label>اسم الصنف</label><input id="pname" placeholder="مثلاً: ريد فيلفت"></div><div class="field"><label>السعر بالدينار الليبي</label><input id="pprice" type="number" min="0" step="0.5" placeholder="مثلاً: 6"></div>
 <div class="field"><label>وصف مختصر (اختياري)</label><textarea id="pdesc" rows="2"></textarea></div><div class="field"><label>اختيار صورة الصنف من المعرض</label><input id="pimageFile" type="file" accept="image/*,.heic,.heif,.avif" onchange="previewImage(this,'productPreview')"><div id="productPreview" class="small">لم يتم اختيار صورة جديدة.</div></div>
 <div class="actions"><button class="primary" onclick="saveProduct()">حفظ الصنف</button><button class="secondary" onclick="resetProductForm()">تفريغ الحقول</button><button class="secondary" onclick="logout()">تسجيل الخروج</button><button class="secondary" onclick="closeModal('adminModal')">إغلاق</button></div><p id="adminMsg" class="small"></p>
@@ -79,11 +78,11 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}.mo
 const firebaseConfig={apiKey:"AIzaSyB9VI8TCMV_lpccF6ZcpmdCUmSEa5QbS3E",authDomain:"jood-30120.firebaseapp.com",databaseURL:"https://jood-30120-default-rtdb.europe-west1.firebasedatabase.app",projectId:"jood-30120",storageBucket:"jood-30120.firebasestorage.app",messagingSenderId:"260778218761",appId:"1:260778218761:web:acc12567fe9385195bafd8",measurementId:"G-LPQ4KGX1BS"};
 const WHATSAPP_NUMBER="218917216383";
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database();
-let products={},cakeSizes={},cart={},selectedCakeSizeId="",activeCategory="الكل",productImageData="",cakeImageData="";
+let products={},cakeSizes={},cart={},selectedCakeSizeId="",activeCategory="الكل";
 db.ref("products").on("value",s=>{products=s.val()||{};renderProducts();renderAdminProducts()},e=>document.getElementById("productGrid").innerHTML='<div class="empty">تعذر تحميل الأصناف. راجع قواعد قاعدة البيانات في Firebase.</div>');
-db.ref("cakeSizes").on("value",s=>{cakeSizes=s.val()||{};renderCakeSizes();renderAdminCakeSizes()});
+db.ref("cakeSizes").on("value",s=>{cakeSizes=s.val()||{};renderCakeSizes();renderAdminCakeSizes()},e=>document.getElementById("cakeSizeGrid").innerHTML='<div class="empty">تعذر تحميل أحجام الكيك من قاعدة البيانات.</div>');
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderTabs(){let cats=["الكل","شرقي","غربي","نواشف"],el=document.getElementById("categoryTabs");el.innerHTML=cats.map(c=>`<button class="${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("")}
+function renderTabs(){let cats=["الكل","شرقي","غربي","نواشف","العصائر والإفطار الصباحي"],el=document.getElementById("categoryTabs");el.innerHTML=cats.map(c=>`<button class="${activeCategory===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("")}
 function setCategory(c){activeCategory=c;renderProducts()}
 function renderProducts(){renderTabs();let q=(document.getElementById("search").value||"").trim().toLowerCase(),a=Object.entries(products).filter(([id,p])=>(p.name||"").toLowerCase().includes(q)&&(activeCategory==="الكل"||(p.category||"غربي")===activeCategory)),g=document.getElementById("productGrid");if(!a.length){g.innerHTML='<div class="empty">لا توجد أصناف في هذا القسم حالياً.</div>';updateCartSummary();return}
 g.innerHTML=a.map(([id,p])=>{let n=Number(cart[id]||0);return `<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:"صورة الصنف"}</div><div class="details"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.description||p.category||"")}</div><div class="price">${Number(p.price||0).toFixed(2)} د.ل</div><div class="qty"><button onclick="changeQty('${id}',-1)">−</button><span>${n}</span><button onclick="changeQty('${id}',1)">+</button></div><button class="add" onclick="addOne('${id}')">إضافة للسلة</button></div></article>`}).join("");updateCartSummary()}
@@ -102,61 +101,22 @@ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)
 function openCakeModal(id){if(!id||!cakeSizes[id]){alert("اختار حجم الكيكة أولاً.");return}selectedCakeSizeId=id;let s=cakeSizes[id];document.getElementById("chosenCakeSize").textContent=`الحجم المختار: ${s.name} — ${Number(s.price).toFixed(2)} د.ل`;document.getElementById("cakeMsg").textContent="";document.getElementById("cakeModal").style.display="flex"}
 function renderCakeSizes(){let e=document.getElementById("cakeSizeGrid"),a=Object.entries(cakeSizes);e.innerHTML=a.length?a.map(([id,v])=>`<article class="card cake-card"><div class="photo">${v.image?`<img src="${v.image}" alt="${esc(v.name)}">`:`صورة ${esc(v.name)}`}</div><div class="details"><h3>${esc(v.name)}</h3><div class="price">${Number(v.price||0).toFixed(2)} د.ل</div><button class="cake-book" onclick="openCakeModal('${id}')">احجز بهذا الحجم</button></div></article>`).join(""):'<div class="empty">لا توجد أحجام مضافة حالياً.</div>'}
 function toggleCakeAddress(){document.getElementById("cakeAddressField").style.display=document.getElementById("cakeDelivery").value==="توصيل"?"block":"none"}
-function sendCakeOrder(){let v=id=>document.getElementById(id).value.trim(),size=cakeSizes[selectedCakeSizeId],type=v("cakeType"),design=v("cakeDesign"),date=v("cakeDate"),name=v("cakeCustomerName"),phone=v("cakeCustomerPhone"),delivery=v("cakeDelivery"),address=v("cakeAddress"),image=v("cakeReference"),msg=document.getElementById("cakeMsg");
-if(!size||!type||!design||!date||!name||!phone){msg.textContent="يرجى تعبئة نوع الكيك والتصميم والموعد والاسم ورقم الهاتف.";return}if(delivery==="توصيل"&&!address){msg.textContent="يرجى كتابة عنوان التوصيل.";return}
-if(image&&!/^https?:\/\//i.test(image)){msg.textContent="رابط صورة التصميم غير صحيح.";return}
-let message=`السلام عليكم، نبي نحجز كيك من جود للحلويات:\nنوع الكيك: ${type}\nالحجم: ${size.name}\nالسعر: ${Number(size.price).toFixed(2)} د.ل\nاللون: ${v("cakeColor")||"حسب الاتفاق"}\nالتصميم والديكور: ${design}\nالكتابة: ${v("cakeWriting")||"لا يوجد"}\nملاحظات: ${v("cakeNotes")||"لا توجد"}\nالموعد: ${date}\nطريقة الاستلام: ${delivery}\n${delivery==="توصيل"?"العنوان: "+address+"\n":""}الاسم: ${name}\nالهاتف: ${phone}${image?"\nصورة التصميم: "+image:""}`;
+function sendCakeOrder(){let v=id=>document.getElementById(id).value.trim(),size=cakeSizes[selectedCakeSizeId],date=v("cakeDate"),name=v("cakeCustomerName"),phone=v("cakeCustomerPhone"),delivery=v("cakeDelivery"),address=v("cakeAddress"),msg=document.getElementById("cakeMsg");
+if(!size||!date||!name||!phone){msg.textContent="يرجى تعبئة الموعد والاسم ورقم الهاتف.";return}if(delivery==="توصيل"&&!address){msg.textContent="يرجى كتابة عنوان التوصيل.";return}
+let message=`السلام عليكم، نبي نحجز كيك من جود للحلويات:\nالحجم: ${size.name}\nالسعر: ${Number(size.price).toFixed(2)} د.ل\nاللون: ${v("cakeColor")||"حسب الاتفاق"}\nالكتابة على الكيك: ${v("cakeWriting")||"لا يوجد"}\nملاحظات: ${v("cakeNotes")||"لا توجد"}\nالموعد: ${date}\nطريقة الاستلام: ${delivery}\n${delivery==="توصيل"?"العنوان: "+address+"\n":""}الاسم: ${name}\nالهاتف: ${phone}`;
 window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");msg.textContent="تم تجهيز رسالة الحجز. أكمل إرسالها في واتساب."}
 function openLogin(){document.getElementById("loginModal").style.display="flex"}function closeModal(id){document.getElementById(id).style.display="none"}
 document.getElementById("adminOpenButton").addEventListener("click",openLogin);
 async function login(){let m=document.getElementById("loginMsg");m.textContent="جارٍ التحقق...";try{await auth.signInWithEmailAndPassword(document.getElementById("email").value.trim(),document.getElementById("password").value);closeModal("loginModal");document.getElementById("adminModal").style.display="flex";m.textContent=""}catch(e){m.textContent="تعذر الدخول: "+(e.code||e.message)}}
-function previewImage(input,target){
-  let f=input.files&&input.files[0],el=document.getElementById(target);
-  if(!f){el.textContent="لم يتم اختيار صورة جديدة.";return}
-  let size=(f.size/1024/1024).toFixed(2);
-  el.textContent="الصورة المختارة: "+f.name+" ("+size+" ميغابايت) — جارٍ تجهيزها عند الحفظ.";
-}
-function compressImage(file){
-  return new Promise((resolve,reject)=>{
-    if(!file){reject(new Error("لم يتم اختيار صورة."));return}
-    if(file.size>15*1024*1024){reject(new Error("حجم الصورة أكبر من 15 ميغابايت. اختار صورة أصغر."));return}
-    const loadWithImage=dataUrl=>{
-      const img=new Image();
-      img.onload=()=>{
-        try{
-          const max=1000,scale=Math.min(1,max/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
-          const canvas=document.createElement("canvas");
-          canvas.width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
-          canvas.height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
-          const ctx=canvas.getContext("2d");
-          if(!ctx){reject(new Error("تعذر تجهيز الصورة على الهاتف."));return}
-          ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
-          ctx.drawImage(img,0,0,canvas.width,canvas.height);
-          let quality=.78,data=canvas.toDataURL("image/jpeg",quality);
-          while(data.length>900000&&quality>.38){quality-=.08;data=canvas.toDataURL("image/jpeg",quality)}
-          if(!data||data==="data:,"){reject(new Error("تعذر تحويل الصورة. جرّب صورة JPG أو PNG."));return}
-          if(data.length>1000000){reject(new Error("الصورة كبيرة بعد التصغير؛ اختار صورة أصغر."));return}
-          resolve(data);
-        }catch(err){reject(new Error("تعذر معالجة الصورة: "+(err.message||"خطأ غير معروف")))}
-      };
-      img.onerror=()=>reject(new Error("الهاتف أو المتصفح لا يستطيع فتح صيغة هذه الصورة. حوّلها إلى JPG ثم أعد اختيارها."));
-      img.src=dataUrl;
-    };
-    const reader=new FileReader();
-    reader.onerror=()=>reject(new Error("تعذرت قراءة الملف من الهاتف. نزّل الصورة إلى الجهاز ثم جرّب مرة أخرى."));
-    reader.onload=()=>loadWithImage(reader.result);
-    try{reader.readAsDataURL(file)}catch(err){reject(new Error("تعذرت قراءة الصورة من المعرض."))}
-  });
-}
-async function saveProduct(){let m=document.getElementById("adminMsg"),id=document.getElementById("editProductId").value,name=document.getElementById("pname").value.trim(),price=document.getElementById("pprice").value,category=document.getElementById("pcategory").value,description=document.getElementById("pdesc").value.trim(),file=document.getElementById("pimageFile").files[0];
-if(!auth.currentUser){m.textContent="سجّل الدخول أولاً.";return}if(!name||price===""||Number(price)<0){m.textContent="اكتب اسم الصنف والسعر الصحيح.";return}
-m.textContent="جارٍ حفظ الصنف والصورة...";try{let old=products[id]||{},image=old.image||"";if(file)image=await compressImage(file);let data={name,price:Number(price),category,description,image,updatedAt:Date.now()};if(id)await db.ref("products/"+id).update(data);else{data.createdAt=Date.now();await db.ref("products").push().set(data)}m.textContent="تم حفظ الصنف بنجاح.";resetProductForm()}catch(e){m.textContent="تعذر الحفظ: "+(e.code||e.message)}}
+function previewImage(input,target){let f=input.files&&input.files[0],el=document.getElementById(target);if(!f){el.textContent="لم يتم اختيار صورة جديدة.";return}el.textContent="الصورة المختارة: "+f.name+" ("+(f.size/1024/1024).toFixed(2)+" ميغابايت) — جارٍ تجهيزها عند الحفظ."}
+function compressImage(file){return new Promise((resolve,reject)=>{if(!file){reject(new Error("لم يتم اختيار صورة."));return}if(file.size>15*1024*1024){reject(new Error("حجم الصورة أكبر من 15 ميغابايت. اختار صورة أصغر."));return}
+const reader=new FileReader();reader.onerror=()=>reject(new Error("تعذرت قراءة الملف من الهاتف. نزّل الصورة إلى الجهاز ثم جرّب مرة أخرى."));reader.onload=()=>{const img=new Image();img.onload=()=>{try{const max=1000,scale=Math.min(1,max/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));canvas.height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));const ctx=canvas.getContext("2d");if(!ctx)throw new Error("تعذر تجهيز الصورة على الهاتف.");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);let quality=.78,data=canvas.toDataURL("image/jpeg",quality);while(data.length>900000&&quality>.38){quality-=.08;data=canvas.toDataURL("image/jpeg",quality)}if(!data||data==="data:,")throw new Error("تعذر تحويل الصورة. جرّب صورة JPG أو PNG.");if(data.length>1000000)throw new Error("الصورة كبيرة بعد التصغير؛ اختار صورة أصغر.");resolve(data)}catch(err){reject(err)}};img.onerror=()=>reject(new Error("المتصفح لا يستطيع فتح صيغة الصورة. حوّلها إلى JPG ثم أعد اختيارها."));img.src=reader.result};try{reader.readAsDataURL(file)}catch(err){reject(new Error("تعذرت قراءة الصورة من المعرض."))}})}
+async function saveProduct(){let m=document.getElementById("adminMsg"),id=document.getElementById("editProductId").value,name=document.getElementById("pname").value.trim(),price=document.getElementById("pprice").value,category=document.getElementById("pcategory").value,description=document.getElementById("pdesc").value.trim(),file=document.getElementById("pimageFile").files[0];if(!auth.currentUser){m.textContent="سجّل الدخول أولاً.";return}if(!name||price===""||Number(price)<0){m.textContent="اكتب اسم الصنف والسعر الصحيح.";return}m.textContent="جارٍ حفظ الصنف والصورة...";try{let old=products[id]||{},image=old.image||"";if(file)image=await compressImage(file);let data={name,price:Number(price),category,description,image,updatedAt:Date.now()};if(id)await db.ref("products/"+id).update(data);else{data.createdAt=Date.now();await db.ref("products").push().set(data)}m.textContent="تم حفظ الصنف بنجاح.";resetProductForm()}catch(e){m.textContent="تعذر الحفظ: "+(e.code||e.message)}}
 function editProduct(id){let p=products[id];if(!p)return;document.getElementById("editProductId").value=id;document.getElementById("productFormTitle").textContent="تعديل الصنف";document.getElementById("pname").value=p.name||"";document.getElementById("pprice").value=p.price??"";document.getElementById("pcategory").value=p.category||"غربي";document.getElementById("pdesc").value=p.description||"";document.getElementById("productPreview").textContent=p.image?"الصورة الحالية محفوظة. اختر صورة جديدة لاستبدالها.":"لا توجد صورة حالية.";document.getElementById("adminModal").scrollTo({top:0,behavior:"smooth"})}
 function resetProductForm(){["editProductId","pname","pprice","pdesc","pimageFile"].forEach(id=>document.getElementById(id).value="");document.getElementById("pcategory").value="غربي";document.getElementById("productFormTitle").textContent="إضافة صنف جديد";document.getElementById("productPreview").textContent="لم يتم اختيار صورة جديدة."}
 function renderAdminProducts(){let e=document.getElementById("adminProducts");if(!e)return;let a=Object.entries(products);e.innerHTML=a.length?a.map(([id,p])=>`<div class="admin-row"><span>${p.image?`<img src="${p.image}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-left:7px">`:""}${esc(p.name)} — ${Number(p.price||0).toFixed(2)} د.ل (${esc(p.category||"غربي")})</span><div class="admin-actions"><button class="secondary" onclick="editProduct('${id}')">تعديل</button><button class="danger" onclick="deleteProduct('${id}')">حذف</button></div></div>`).join(""):"<p class='small'>لا توجد أصناف بعد.</p>"}
 async function deleteProduct(id){if(!auth.currentUser||!confirm("هل تريد حذف هذا الصنف؟"))return;try{await db.ref("products/"+id).remove();delete cart[id];updateCartSummary()}catch(e){alert("تعذر الحذف: "+(e.code||e.message))}}
-async function saveCakeSize(){let m=document.getElementById("cakeAdminMsg"),id=document.getElementById("editCakeSizeId").value,name=document.getElementById("cakeSizeName").value.trim(),price=document.getElementById("cakeSizePrice").value,file=document.getElementById("cakeSizeImageFile").files[0];if(!auth.currentUser){m.textContent="سجّل الدخول أولاً.";return}if(!name||price===""||Number(price)<0){m.textContent="اكتب اسم الحجم والسعر الصحيح.";return}
-m.textContent="جارٍ حفظ الحجم والصورة...";try{let old=cakeSizes[id]||{},image=old.image||"";if(file)image=await compressImage(file);let data={name,price:Number(price),image,updatedAt:Date.now()};if(id)await db.ref("cakeSizes/"+id).update(data);else{data.createdAt=Date.now();await db.ref("cakeSizes").push().set(data)}m.textContent="تم حفظ حجم الكيك.";resetCakeForm()}catch(e){m.textContent="تعذر الحفظ: "+(e.code||e.message)}}
+async function saveCakeSize(){let m=document.getElementById("cakeAdminMsg"),id=document.getElementById("editCakeSizeId").value,name=document.getElementById("cakeSizeName").value.trim(),price=document.getElementById("cakeSizePrice").value,file=document.getElementById("cakeSizeImageFile").files[0];if(!auth.currentUser){m.textContent="سجّل الدخول أولاً.";return}if(!name||price===""||Number(price)<0){m.textContent="اكتب اسم الحجم والسعر الصحيح.";return}m.textContent="جارٍ حفظ الحجم والصورة...";try{let old=cakeSizes[id]||{},image=old.image||"";if(file)image=await compressImage(file);let data={name,price:Number(price),image,updatedAt:Date.now()};if(id)await db.ref("cakeSizes/"+id).update(data);else{data.createdAt=Date.now();await db.ref("cakeSizes").push().set(data)}m.textContent="تم حفظ حجم الكيك.";resetCakeForm()}catch(e){m.textContent="تعذر الحفظ: "+(e.code||e.message)}}
 function editCakeSize(id){let v=cakeSizes[id];if(!v)return;document.getElementById("editCakeSizeId").value=id;document.getElementById("cakeSizeFormTitle").textContent="تعديل حجم الكيك";document.getElementById("cakeSizeName").value=v.name||"";document.getElementById("cakeSizePrice").value=v.price??"";document.getElementById("cakePreview").textContent=v.image?"الصورة الحالية محفوظة. اختر صورة جديدة لاستبدالها.":"لا توجد صورة حالية."}
 function resetCakeForm(){["editCakeSizeId","cakeSizeName","cakeSizePrice","cakeSizeImageFile"].forEach(id=>document.getElementById(id).value="");document.getElementById("cakeSizeFormTitle").textContent="إضافة حجم كيك";document.getElementById("cakePreview").textContent="لم يتم اختيار صورة جديدة."}
 function renderAdminCakeSizes(){let e=document.getElementById("adminCakeSizes"),a=Object.entries(cakeSizes);if(!e)return;e.innerHTML=a.length?a.map(([id,v])=>`<div class="admin-row"><span>${v.image?`<img src="${v.image}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-left:7px">`:""}${esc(v.name)} — ${Number(v.price||0).toFixed(2)} د.ل</span><div class="admin-actions"><button class="secondary" onclick="editCakeSize('${id}')">تعديل</button><button class="danger" onclick="deleteCakeSize('${id}')">حذف</button></div></div>`).join(""):"<p class='small'>لم تتم إضافة أحجام بعد.</p>"}
