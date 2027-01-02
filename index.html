@@ -26,6 +26,12 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}.mo
 .cartbar button{background:var(--gold);color:#241710;font-weight:bold}.cake-section{margin:30px 0}.cake-section h2{text-align:center;color:var(--wine)}.cake-card .photo{height:210px}.cake-card .details{text-align:center}.cake-book{background:var(--wine);color:white;width:100%;font-weight:bold}
 .category-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}.category-tabs button{background:#eee4d6;color:var(--wine)}.category-tabs button.active{background:var(--wine);color:white}
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-actions button{padding:8px 10px;font-size:13px}
+.bank-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.bank-box h3{color:var(--wine);margin:0 0 8px}
+.bank-item{background:#fffaf2;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.bank-item b{display:block;color:var(--wine);margin-bottom:7px}
+.bank-number{direction:ltr;text-align:center;font-weight:bold;font-size:17px;letter-spacing:1px;padding:8px;user-select:all}
+.copy-bank{background:var(--wine);color:white;width:100%;margin-top:7px}
 @media(max-width:500px){.brand{font-size:29px}.photo{height:170px}.cartbar{font-size:14px}}
 </style></head>
 <body>
@@ -43,6 +49,15 @@ footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}.mo
 <div class="field"><label>طريقة استلام الطلب</label><select id="deliveryType" onchange="toggleAddress()"><option value="استلام شخصي من المحل">استلام شخصي من المحل</option><option value="توصيل">توصيل</option></select></div>
 <div class="field" id="addressField" style="display:none"><label>عنوان التوصيل</label><input id="deliveryAddress" placeholder="المنطقة والعنوان بالتفصيل"></div>
 <div class="field"><label>موعد الاستلام أو التوصيل</label><input id="pickupTime" placeholder="اليوم والساعة المناسبة"></div>
+
+<!-- بيانات التحويل المصرفي المضافة دون تغيير بقية نموذج الطلب -->
+<div class="bank-box">
+<h3>طرق الدفع والتحويل المصرفي</h3>
+<p class="small">يمكنك التحويل إلى أحد الحسابين التاليين. يرجى التأكد من بيانات الحساب قبل التحويل.</p>
+<div class="bank-item"><b>ناب موبايل</b><div class="bank-number">044010258117012</div><div class="small">صاحب الحساب: علي عمرو علي المقدمي</div><button class="copy-bank" type="button" onclick="copyBank('044010258117012')">نسخ رقم ناب موبايل</button></div>
+<div class="bank-item"><b>مصرفي بلس</b><div class="bank-number">028201000084669</div><div class="small">صاحب الحساب: علي عمرو علي المقدمي</div><button class="copy-bank" type="button" onclick="copyBank('028201000084669')">نسخ رقم مصرفي بلس</button></div>
+<p class="small">بعد التحويل، أرسل صورة إيصال الدفع إلى جود عبر واتساب للتأكيد.</p>
+</div>
 <div class="actions"><button class="primary" onclick="sendOrder()">إرسال الطلب عبر واتساب</button><button class="secondary" onclick="closeModal('cartModal')">رجوع</button></div><p id="cartMsg" class="small"></p></div></div>
 
 <div class="modal" id="cakeModal"><div class="panel"><h2>حجز كيك من جود</h2><p class="small" id="chosenCakeSize"></p>
@@ -93,6 +108,19 @@ function openCart(){let ids=Object.keys(cart).filter(id=>products[id]&&cart[id]>
 document.getElementById("cartItems").innerHTML=ids.map(id=>{let p=products[id],q=cart[id];return `<div class="admin-row"><span>${esc(p.name)} × ${q}</span><b>${(Number(p.price||0)*q).toFixed(2)} د.ل</b></div>`}).join("")+`<p><b>الإجمالي: ${cartTotals().total.toFixed(2)} د.ل</b></p>`;
 document.getElementById("cartMsg").textContent="";document.getElementById("cartModal").style.display="flex"}
 function toggleAddress(){document.getElementById("addressField").style.display=document.getElementById("deliveryType").value==="توصيل"?"block":"none"}
+function copyBank(number){
+const showCopied=()=>alert("تم نسخ رقم الحساب بنجاح");
+if(navigator.clipboard&&window.isSecureContext){
+navigator.clipboard.writeText(number).then(showCopied).catch(()=>fallbackCopyBank(number));
+}else fallbackCopyBank(number);
+}
+function fallbackCopyBank(number){
+const input=document.createElement("textarea");input.value=number;input.setAttribute("readonly","");
+input.style.position="fixed";input.style.opacity="0";input.style.left="-9999px";
+document.body.appendChild(input);input.select();input.setSelectionRange(0,input.value.length);
+let copied=false;try{copied=document.execCommand("copy")}catch(e){}
+input.remove();alert(copied?"تم نسخ رقم الحساب بنجاح":"تعذر النسخ تلقائياً. اضغط مطولاً على الرقم لنسخه: "+number);
+}
 function sendOrder(){let val=id=>document.getElementById(id).value.trim(),name=val("customerName"),phone=val("customerPhone"),pickup=val("pickupTime"),delivery=val("deliveryType"),address=val("deliveryAddress"),msg=document.getElementById("cartMsg");
 if(!name||!phone||!pickup){msg.textContent="يرجى كتابة الاسم ورقم الهاتف والموعد.";return}if(delivery==="توصيل"&&!address){msg.textContent="يرجى كتابة عنوان التوصيل.";return}
 let lines=Object.entries(cart).filter(([id,q])=>products[id]&&q>0).map(([id,q])=>{let p=products[id];return `• ${p.name} — ${q} × ${p.price} د.ل = ${(q*Number(p.price||0)).toFixed(2)} د.ل`});if(!lines.length){msg.textContent="السلة فارغة.";return}
